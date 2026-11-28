@@ -1,4 +1,6 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Eye } from 'lucide-react';
+import DocViewer from '@/components/DocViewer';
 import { aiAssistedNote, projects, type Project } from '@/data/profile';
 import Reveal from '@/components/Reveal';
 
@@ -9,17 +11,31 @@ const LINK_LABELS: [keyof Project['links'], string][] = [
   ['drive', 'Drive'],
   ['paper', 'Paper'],
 ];
+// These open in the on-page viewer instead of a new tab
+const VIEW_LABELS: [keyof Project['links'], string][] = [
+  ['slides', 'Slides'],
+  ['report', 'Report'],
+  ['video', 'Video'],
+];
 
 function Links({ p }: { p: Project }) {
+  const [view, setView] = useState<{ url: string; label: string } | null>(null);
   const items = LINK_LABELS.filter(([k]) => p.links[k]);
-  if (!items.length) return null;
+  const views = VIEW_LABELS.filter(([k]) => p.links[k]);
+  if (!items.length && !views.length) return null;
   return (
     <div className="flex flex-wrap gap-4">
+      {views.map(([k, label]) => (
+        <button key={k} onClick={() => setView({ url: p.links[k]!, label })} className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline">
+          <Eye className="h-3 w-3" /> {label}
+        </button>
+      ))}
       {items.map(([k, label]) => (
         <a key={k} href={p.links[k]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-mono text-xs text-accent hover:underline">
           {label} <ArrowUpRight className="h-3 w-3" />
         </a>
       ))}
+      {view && <DocViewer url={view.url} title={`${p.title} — ${view.label}`} onClose={() => setView(null)} />}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { certifications, leadership, training, volunteering } from '@/data/profile';
+import { certifications, leadership, volunteering } from '@/data/profile';
 import Section from '@/components/Section';
 import Reveal from '@/components/Reveal';
 
@@ -25,7 +25,7 @@ function MiniList({ title, items }: { title: string; items: { a: string; b: stri
 
 export default function Activities() {
   return (
-    <Section id="activities" title="Activities" subtitle="Leadership, clubs & communities" deep>
+    <Section id="activities" title="Activities" subtitle="Leadership, clubs & communities">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {leadership.map((l, i) => (
           <Reveal key={l.role + l.org} delay={(i % 3) * 60}>
@@ -48,9 +48,8 @@ export default function Activities() {
           </Reveal>
         ))}
       </div>
-      <div className="mt-16 grid gap-10 sm:grid-cols-3">
+      <div className="mt-16 grid gap-10 sm:grid-cols-2">
         <MiniList title="Volunteering" items={volunteering.map((v) => ({ a: v.role, b: v.org, c: v.date }))} />
-        <MiniList title="Industrial training" items={training.map((t) => ({ a: t.title, b: t.org, c: t.date }))} />
         <MiniList title="Certifications" items={certifications.map((c) => ({ a: c.title, b: c.issuer, c: c.date }))} />
       </div>
     </Section>

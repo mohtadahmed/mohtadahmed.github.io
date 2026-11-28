@@ -9,6 +9,7 @@ import {
   ResearchGateIcon,
   ScholarIcon,
   XIcon,
+  YoutubeIcon,
 } from './BrandIcons';
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -16,6 +17,7 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 export const socialList: { key: keyof typeof socials; label: string; icon: Icon }[] = [
   { key: 'github', label: 'GitHub', icon: GithubIcon },
   { key: 'linkedin', label: 'LinkedIn', icon: LinkedinIcon },
+  { key: 'youtube', label: 'YouTube', icon: YoutubeIcon },
   { key: 'googleScholar', label: 'Google Scholar', icon: ScholarIcon },
   { key: 'researchGate', label: 'ResearchGate', icon: ResearchGateIcon },
   { key: 'orcid', label: 'ORCID', icon: OrcidIcon },

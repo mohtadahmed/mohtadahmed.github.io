@@ -84,6 +84,7 @@ export const organizations: { name: string; logo?: string }[] = [
 export const socials = {
   github: 'https://github.com/mohtadahmed',
   linkedin: 'https://www.linkedin.com/in/mohtadahmed/',
+  youtube: 'https://www.youtube.com/@mohtadsaeem',
   googleScholar: '',
   researchGate: '',
   orcid: '',
@@ -110,7 +111,7 @@ export const experience: Experience[] = [
     role: 'Lecturer (Part-time) — Department of CSE',
     org: 'Institute of Global Management & Information System',
     orgShort: 'IGMIS',
-    orgUrl: '',
+    orgUrl: 'https://igmis.edu.bd/',
     location: 'Chittagong, Bangladesh',
     start: 'Oct 2025',
     end: 'Present',
@@ -125,7 +126,7 @@ export const experience: Experience[] = [
     role: 'Full Stack Software Developer',
     org: 'CSI Smart Tech',
     orgShort: 'CSI Smart Tech',
-    orgUrl: '',
+    orgUrl: 'https://csismarttech.com/',
     location: 'Dhaka, Bangladesh',
     start: 'Dec 2024',
     end: 'Present',
@@ -232,7 +233,7 @@ export const products: Product[] = [
 
 /* ────────────────────────────── Projects ────────────────────────────── */
 
-export type ProjectCategory = 'Industrial IoT' | 'Web' | 'AI / ML' | 'Mobile' | 'Research';
+export type ProjectCategory = 'Industrial IoT' | 'IoT' | 'Web' | 'AI / ML' | 'Mobile' | 'Research';
 
 export type Project = {
   title: string;
@@ -245,7 +246,16 @@ export type Project = {
   featured?: boolean;
   aiAssisted?: boolean; // shows a short transparency note
   // Any of these that are filled in show as links on the card
-  links: { live?: string; github?: string; drive?: string; demo?: string; paper?: string };
+  links: {
+    live?: string;
+    github?: string;
+    drive?: string;
+    demo?: string;
+    paper?: string;
+    slides?: string; // PDF or Google Slides/Drive link — opens in the in-page viewer
+    report?: string; // PDF or Google Drive link — opens in the in-page viewer
+    video?: string; // YouTube link
+  };
 };
 
 export const projects: Project[] = [
@@ -264,6 +274,23 @@ export const projects: Project[] = [
     image: '/images/mockups/garments-monitoring.svg',
     featured: true,
     links: {},
+  },
+  {
+    title: 'Cloud Printing Service using Raspberry Pi',
+    category: 'IoT',
+    period: 'B.Sc. project',
+    summary:
+      'My undergraduate (B.Sc.) project at the Dept. of EEE, University of Chittagong — a cloud printing service built around a Raspberry Pi, letting users send documents online and print them at a self-service point.',
+    highlights: [
+      'Cloud-based document upload and printing',
+      'Raspberry Pi-based printing setup',
+      'Project defense slides and report available below',
+    ],
+    tech: ['Raspberry Pi', 'IoT', 'Cloud'],
+    image: '/images/mockups/cloud-printing.svg',
+    featured: true,
+    // Add the defense slides and report here (PDF in /public/docs/ or a Google Drive link)
+    links: { slides: '', report: '' },
   },
   {
     title: 'KrishiBondhu — AI Farming for Bangladesh',
@@ -420,7 +447,7 @@ export type Education = {
   degree: string;
   institution: string;
   years: string;
-  result: string;
+  result?: string; // leave out to hide
   note?: string;
 };
 
@@ -429,14 +456,13 @@ export const education: Education[] = [
     degree: 'M.Sc. Engineering in Electrical & Electronic Engineering',
     institution: 'University of Chittagong',
     years: '2022 — 2024',
-    result: 'CGPA 3.03 / 4.00',
     note: "Thesis: Alzheimer's Disease Detection & Classification using CNNs (thesis grade A).",
   },
   {
     degree: 'B.Sc. Engineering in Electrical & Electronic Engineering',
     institution: 'University of Chittagong',
     years: '2017 — 2023',
-    result: 'CGPA 3.04 / 4.00',
+    note: 'Project: Cloud Printing Service using Raspberry Pi.',
   },
   {
     degree: 'Higher Secondary Certificate (HSC)',
@@ -496,18 +522,69 @@ export const volunteering = [
   { role: 'Volunteer', org: 'APECE Project Competition 2017', date: '2017' },
 ];
 
-export const training = [
+// Add the certificate image path to `image` (e.g. '/images/training/bpdb.jpg')
+export const training: { title: string; org: string; date: string; detail?: string; image?: string }[] = [
   {
     title: 'Industrial Control Technology on Electrical Engineering & Instrumentation',
     org: 'Ghorashal Training Center, Bangladesh Power Development Board',
     date: 'Oct — Nov 2021',
+    detail: 'Power plant control systems and operational procedures.',
+    image: '/images/mockups/certificate-training-1.svg',
   },
   {
     title: 'Telephone Communication Systems',
     org: 'Chittagong University Telephone Exchange Center',
     date: 'Mar 2020',
+    detail: 'Telephone exchange operations and principles.',
+    image: '/images/mockups/certificate-training-2.svg',
   },
 ];
 
 // Add online courses / certificates here: { title, issuer, date, link }
 export const certifications: { title: string; issuer: string; date: string; link?: string }[] = [];
+
+/* ──────────────────────── Events & presentations ──────────────────────── */
+
+/**
+ * Talks, presentations, competitions and events.
+ * - images: event photos (first one is the card cover) — put them in /public/images/events/
+ * - slides: a PDF in /public/docs/ (e.g. '/docs/defense.pdf') or a Google Slides / Drive share link.
+ *           Visitors can read it right on the page.
+ * - video:  a YouTube link
+ */
+export type EventItem = {
+  title: string;
+  type: 'Presentation' | 'Talk' | 'Event' | 'Competition' | 'Workshop';
+  date: string;
+  place: string;
+  description?: string;
+  images?: string[];
+  slides?: string;
+  video?: string;
+};
+
+export const events: EventItem[] = [
+  {
+    title: 'B.Sc. Project Defense — Cloud Printing Service using Raspberry Pi',
+    type: 'Presentation',
+    date: '',
+    place: 'Dept. of EEE, University of Chittagong',
+    description: 'Defense presentation of my undergraduate project.',
+    images: ['/images/placeholders/event-1.svg'],
+    slides: '',
+  },
+  {
+    title: 'Project Showcasing — EEE Fest 2023 (Champion)',
+    type: 'Competition',
+    date: '2023',
+    place: 'Dept. of EEE, University of Chittagong',
+    images: ['/images/placeholders/event-2.svg'],
+  },
+  {
+    title: 'Poster Presentation — Blockchain Based Food Supply Chain',
+    type: 'Presentation',
+    date: 'Oct 2019',
+    place: 'IEEE Day 2019, IEEE Student Branch, University of Chittagong',
+    images: ['/images/placeholders/event-3.svg'],
+  },
+];
