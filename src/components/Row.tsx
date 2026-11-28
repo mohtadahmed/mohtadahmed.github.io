@@ -5,8 +5,8 @@ import Reveal from './Reveal';
 export default function Row({ meta, children, delay = 0 }: { meta?: ReactNode; children: ReactNode; delay?: number }) {
   return (
     <Reveal delay={delay}>
-      <div className="grid gap-1 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
-        <div className="pt-0.5 font-mono text-xs text-subtle">{meta}</div>
+      <div className="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-8">
+        <div className="pt-1 font-mono text-xs text-accent/80">{meta}</div>
         <div className="min-w-0">{children}</div>
       </div>
     </Reveal>

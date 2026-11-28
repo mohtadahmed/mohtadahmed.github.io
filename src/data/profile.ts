@@ -40,6 +40,45 @@ export const profile = {
   hobbies: ['Photography', 'Reading books', 'Travelling'],
 };
 
+/** Hero (top of the home page) */
+export const hero = {
+  label: 'Engineer · Developer · Founder',
+  // Each string is one line of the big headline
+  title: ['Software that', 'talks to hardware.'],
+  // Set to a transparent PNG cut-out (e.g. '/images/hero-cutout.png') to show it
+  // instead of the round photo.
+  cutout: '',
+};
+
+export const stats = [
+  { value: '1,280+', label: ['UprintBD', 'users'] },
+  { value: '5', label: ['kiosk outlets', 'live'] },
+  { value: '2', label: ['products', 'launched'] },
+];
+
+/** "What I do" cards — `link` jumps to a section */
+export const services = [
+  { title: 'Software Engineering', text: 'Full-stack platforms, REST APIs and dashboards with Django & React.', meta: 'Django · DRF · React', link: '#projects', icon: 'code' },
+  { title: 'IoT & Embedded', text: 'Connecting devices to the cloud — Raspberry Pi kiosks, MQTT telemetry.', meta: 'Raspberry Pi · MQTT · CUPS', link: '#products', icon: 'chip' },
+  { title: 'Applied AI', text: 'Deep learning for medical imaging and AI-assisted agriculture.', meta: 'CNN · TensorFlow · Gemini API', link: '#projects', icon: 'brain' },
+  { title: 'Teaching', text: 'Electrical & Electronic Circuits, taught with simulation and labs.', meta: 'Part-time Lecturer, IGMIS', link: '#experience', icon: 'teach' },
+] as const;
+
+/** Logo strip — organisations I've worked with, studied at or been recognised by.
+ *  Add `logo: '/images/logos/<file>'` when you have one; until then the name is shown. */
+export const organizations: { name: string; logo?: string }[] = [
+  { name: 'University of Chittagong' },
+  { name: 'ICT Division, Govt. of Bangladesh' },
+  { name: 'CSI Smart Tech' },
+  { name: 'IGMIS' },
+  { name: 'Factory Next Ltd' },
+  { name: 'Stellar' },
+  { name: 'IEEE SB CU', logo: '/images/logos/ieee-sb-cu.jpg' },
+  { name: 'CURI', logo: '/images/logos/curi.png' },
+  { name: 'BdPhO', logo: '/images/logos/bdpho.png' },
+  { name: 'BDOAA', logo: '/images/logos/bdoaa.png' },
+];
+
 // Only GitHub and LinkedIn (plus email) are shown for now. Fill others in later if wanted.
 export const socials = {
   github: 'https://github.com/mohtadahmed',
@@ -168,6 +207,7 @@ export const products: Product[] = [
       'Email-verified accounts and Google sign-in',
     ],
     stack: ['Django', 'Raspberry Pi', 'MQTT', 'CUPS', 'DigitalOcean', 'bKash'],
+    image: '/images/mockups/uprintbd.svg',
   },
   {
     name: 'Inventory Pro',
@@ -183,6 +223,7 @@ export const products: Product[] = [
       'Company and account management',
       'Role-based access and user management',
     ],
+    image: '/images/mockups/inventory-pro.svg',
   },
 ];
 
@@ -200,7 +241,8 @@ export type Project = {
   image?: string;
   featured?: boolean;
   aiAssisted?: boolean; // shows a short transparency note
-  links: { live?: string; github?: string; caseStudy?: string; paper?: string };
+  // Any of these that are filled in show as links on the card
+  links: { live?: string; github?: string; drive?: string; demo?: string; paper?: string };
 };
 
 export const projects: Project[] = [
@@ -216,7 +258,7 @@ export const projects: Project[] = [
       'Role-based access for management and operations teams',
     ],
     tech: ['Django', 'DRF', 'React', 'MQTT', 'MySQL'],
-    image: '',
+    image: '/images/mockups/garments-monitoring.svg',
     featured: true,
     links: {},
   },
@@ -231,7 +273,7 @@ export const projects: Project[] = [
       'Material 3 interface with infographic dashboards and success stories',
     ],
     tech: ['Android', 'Gemini API', 'Material 3', 'Offline-first'],
-    image: '',
+    image: '/images/mockups/krishibondhu.svg',
     featured: true,
     aiAssisted: true,
     links: { github: '', live: '' },
@@ -248,7 +290,7 @@ export const projects: Project[] = [
       'Tested, debugged and validated the implementation',
     ],
     tech: ['Python', 'TensorFlow', 'CNN', 'ADNI'],
-    image: '',
+    image: '/images/mockups/alzheimers-cnn.svg',
     featured: true,
     aiAssisted: true,
     links: { paper: '', github: '' },
@@ -263,7 +305,7 @@ export const projects: Project[] = [
       'Integrated machine learning into the wider IoT system; ran experiments and validated results',
     ],
     tech: ['IoT', 'Machine Learning', 'Python'],
-    image: '',
+    image: '/images/mockups/crop-recommendation.svg',
     featured: true,
     aiAssisted: true,
     links: { github: '' },
@@ -274,7 +316,7 @@ export const projects: Project[] = [
     summary: 'Machine learning on CT images from the IQ-OTH/NCCD dataset for lung cancer detection and prediction.',
     highlights: ['Prepared and cleaned the dataset', 'Ran experiments and evaluated models', 'Debugged and validated the implementation'],
     tech: ['Python', 'Machine Learning', 'Medical Imaging'],
-    image: '',
+    image: '/images/mockups/lung-cancer.svg',
     featured: true,
     aiAssisted: true,
     links: { github: '' },
@@ -286,7 +328,7 @@ export const projects: Project[] = [
       'A digital result management application for the EEE Department, University of Chittagong, replacing error-prone manual result processing.',
     highlights: ['Automated grading logic and administrative reporting', 'Relational database design', 'Multi-tier user permissions'],
     tech: ['Python', 'Django', 'JavaScript', 'jQuery', 'Bootstrap', 'MySQL'],
-    image: '',
+    image: '/images/mockups/ignite.svg',
     featured: true,
     links: { github: '', live: '' },
   },
@@ -409,7 +451,7 @@ export const education: Education[] = [
 
 /* ────────────────────────────── Awards ────────────────────────────── */
 
-export type AwardItem = { title: string; org: string; date: string; detail?: string };
+export type AwardItem = { title: string; org: string; date: string; detail?: string; image?: string };
 
 export const awards: AwardItem[] = [
   {
@@ -417,8 +459,9 @@ export const awards: AwardItem[] = [
     org: 'Ministry of ICT, Government of Bangladesh',
     date: 'Jun 2023',
     detail: 'Awarded to me for the project “Distributed Cloud Printing Service” (FY 2022–23), which became UprintBD.',
+    image: '/images/mockups/award-1.svg',
   },
-  { title: 'Champion — Project Showcasing', org: 'EEE Fest, Dept. of EEE, University of Chittagong', date: '2023' },
+  { title: 'Champion — Project Showcasing', org: 'EEE Fest, Dept. of EEE, University of Chittagong', date: '2023', image: '/images/mockups/award-2.svg' },
   { title: 'Runner-up — Startup Idea Competition', org: 'EEE Fest, Dept. of EEE, University of Chittagong', date: '2023' },
   { title: "Master's Honorarium Scholarship", org: 'University of Chittagong', date: '2021' },
   {
@@ -426,6 +469,7 @@ export const awards: AwardItem[] = [
     org: 'IEEE Day, IEEE Student Branch, University of Chittagong',
     date: 'Oct 2019',
     detail: '“Blockchain Based Food Supply Chain”.',
+    image: '/images/mockups/award-3.svg',
   },
   { title: '62nd place — Open Category, Physics Brawl', org: 'Faculty of Mathematics and Physics, Charles University', date: '' },
 ];

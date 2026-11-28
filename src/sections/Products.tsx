@@ -6,85 +6,88 @@ import Reveal from '@/components/Reveal';
 
 export default function Products() {
   return (
-    <Section id="products" index="03" title="Products">
-      <div className="space-y-4">
+    <Section id="products" title="Products" subtitle="Things I’ve built and run as a business">
+      <div className="space-y-10">
         {products.map((p, i) => (
-          <Reveal key={p.name} delay={i * 60}>
-            <article className="card p-6">
-              {p.image && <img src={p.image} alt="" loading="lazy" className="mb-6 aspect-[16/9] w-full rounded-lg border border-line object-cover" />}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <h3 className="text-lg font-semibold tracking-tight">{p.name}</h3>
+          <Reveal key={p.name}>
+            <article className="grid overflow-hidden rounded-md bg-surface/60 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] lg:grid-cols-[1.1fr_1fr]">
+              <div className={clsx('relative overflow-hidden bg-deep', i % 2 === 1 && 'lg:order-2')}>
+                {p.image && (
+                  <img src={p.image} alt={`${p.name} preview`} loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]" />
+                )}
+              </div>
+              <div className="p-7 sm:p-9">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="font-mono text-2xl text-accent">{p.name}</h3>
                   <span
                     className={clsx(
-                      'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px]',
-                      p.status === 'Live' ? 'border-accent/30 text-accent' : 'border-amber-500/30 text-amber-600 dark:text-amber-400',
+                      'inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider',
+                      p.status === 'Live' ? 'bg-accent/15 text-accent' : 'bg-amber-400/15 text-amber-300',
                     )}
                   >
-                    <span className={clsx('h-1.5 w-1.5 rounded-full', p.status === 'Live' ? 'animate-pulseDot bg-accent' : 'bg-amber-500')} />
+                    <span className={clsx('h-1.5 w-1.5 rounded-full', p.status === 'Live' ? 'animate-pulseDot bg-accent' : 'bg-amber-300')} />
                     {p.status}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-subtle">
+                <p className="mt-1 font-mono text-[11px] text-subtle">
                   {p.role} · {p.since}
-                </span>
-              </div>
+                </p>
+                <p className="mt-5 text-[15px] leading-7 text-muted">{p.summary}</p>
 
-              <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>
-
-              {p.metrics && (
-                <div className="mt-5">
-                  <dl className="grid grid-cols-3 divide-x divide-line rounded-lg border border-line">
-                    {p.metrics.map((m) => (
-                      <div key={m.label} className="px-3 py-3 sm:px-4">
-                        <dt className="sr-only">{m.label}</dt>
-                        <dd className="text-xl font-semibold tracking-tight sm:text-2xl">{m.value}</dd>
-                        <p className="mt-0.5 text-xs text-subtle">{m.label}</p>
-                      </div>
-                    ))}
-                  </dl>
-                  {p.metricsNote && <p className="mt-2 text-xs text-subtle">{p.metricsNote}</p>}
-                </div>
-              )}
-
-              <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                {p.features && (
-                  <div>
-                    <p className="label mb-2">{p.metrics ? 'How it works' : 'Features'}</p>
-                    <ul className="space-y-1 text-sm text-muted">
-                      {p.features.map((f) => (
-                        <li key={f} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-subtle">
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {p.deployments && (
-                  <div>
-                    <p className="label mb-2">Deployed at</p>
-                    <div className="space-y-3 text-sm">
-                      {p.deployments.map((d) => (
-                        <div key={d.group}>
-                          <p className="text-fg">{d.group}</p>
-                          <p className="text-muted">{d.items.join(' · ')}</p>
+                {p.metrics && (
+                  <div className="mt-6">
+                    <dl className="flex flex-wrap gap-x-8 gap-y-3">
+                      {p.metrics.map((m) => (
+                        <div key={m.label}>
+                          <dt className="sr-only">{m.label}</dt>
+                          <dd className="font-mono text-3xl font-light">{m.value}</dd>
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-subtle">{m.label}</p>
                         </div>
                       ))}
-                    </div>
+                    </dl>
+                    {p.metricsNote && <p className="mt-3 text-[11px] text-subtle">{p.metricsNote}</p>}
                   </div>
                 )}
-              </div>
 
-              {(p.stack || p.url) && (
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                  {p.stack ? <p className="font-mono text-xs text-subtle">{p.stack.join(' · ')}</p> : <span />}
+                {p.features && (
+                  <ul className="mt-6 grid gap-x-6 gap-y-1.5 text-sm text-muted sm:grid-cols-2">
+                    {p.features.map((f) => (
+                      <li key={f} className="flex gap-2">
+                        <span className="font-mono text-accent">›</span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {p.deployments && (
+                  <div className="mt-6 space-y-2 text-sm">
+                    {p.deployments.map((d) => (
+                      <p key={d.group}>
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-subtle">{d.group}: </span>
+                        <span className="text-muted">{d.items.join(' · ')}</span>
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                  {p.stack && (
+                    <div className="flex flex-wrap gap-1">
+                      {p.stack.map((t) => (
+                        <span key={t} className="chip-tag">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-0.5 text-sm text-muted">
-                      {p.url.replace(/^https?:\/\//, '')} <ArrowUpRight className="h-3.5 w-3.5" />
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="cta-link inline-flex items-center gap-1 normal-case">
+                      Visit {p.url.replace(/^https?:\/\//, '')} <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
                 </div>
-              )}
+              </div>
             </article>
           </Reveal>
         ))}

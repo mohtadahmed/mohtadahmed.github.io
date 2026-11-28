@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export default function PageHeader({ path, title, children }: { path: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <header className="pb-8 pt-14 sm:pt-20">
+    <header className="pb-8 pt-28 sm:pt-36">
       <p className="font-mono text-xs text-subtle">
         <span className="text-accent">~</span>
         {path}
