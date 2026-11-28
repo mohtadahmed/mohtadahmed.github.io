@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { hero, profile, stats } from '@/data/profile';
 import { DjangoMark, MqttMark, PiMark, PythonMark, ReactMark } from '@/components/TechIcons';
@@ -10,21 +11,52 @@ const bubbles = [
   { el: <MqttMark />, cls: 'left-[10%] bottom-[8%] h-14 w-14', delay: '-4s' },
 ];
 
+/** Types each line, pauses, erases it, then moves to the next. */
+function useTyping(lines: readonly string[], speed = 55, pause = 1800) {
+  const [i, setI] = useState(0);
+  const [text, setText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  useEffect(() => {
+    const line = lines[i % lines.length];
+    let t: ReturnType<typeof setTimeout>;
+    if (!deleting && text === line) t = setTimeout(() => setDeleting(true), pause);
+    else if (deleting && text === '') {
+      t = setTimeout(() => {
+        setDeleting(false);
+        setI((n) => n + 1);
+      }, 300);
+    } else {
+      t = setTimeout(() => setText(deleting ? line.slice(0, text.length - 1) : line.slice(0, text.length + 1)), deleting ? speed / 2.5 : speed);
+    }
+    return () => clearTimeout(t);
+  }, [text, deleting, i, lines, speed, pause]);
+  return text;
+}
+
 export default function Hero() {
+  const typed = useTyping(hero.typed);
   return (
     <section id="home" className="relative overflow-hidden pt-16">
       <div className="container-wide grid min-h-[calc(100svh-4rem)] items-center gap-12 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-10">
         <div className="animate-fadeUp lg:pl-12">
           <span className="inline-block rounded-[3px] bg-accent px-2 py-1 font-mono text-[11px] font-medium text-bg">{hero.label}</span>
-          <h1 className="heading mt-8 text-4xl leading-[1.25] sm:text-5xl xl:text-[3.25rem]">
+          <h1 className="heading mt-8 text-5xl leading-tight sm:text-6xl xl:text-[4rem]">{profile.name}</h1>
+
+          {/* Typed lines, one at a time */}
+          <p className="mt-5 min-h-[4rem] font-mono text-lg text-fg sm:min-h-[2rem] sm:text-xl" aria-label={hero.typed.join('. ')}>
+            <span className="text-accent">&gt;</span> <span aria-hidden>{typed}</span>
+            <span className="ml-0.5 inline-block h-5 w-2.5 translate-y-[3px] animate-blink bg-accent" aria-hidden />
+          </p>
+
+          <p className="heading mt-8 text-2xl leading-snug text-muted sm:text-3xl">
             {hero.title.map((line) => (
               <span key={line} className="block sm:whitespace-nowrap">
                 {line}
               </span>
             ))}
-          </h1>
-          <p className="mt-8 max-w-md font-mono text-[13px] leading-6 text-muted">{profile.tagline}</p>
-          <Link to="/#contact" className="cta-link mt-12 inline-block">
+          </p>
+          <p className="mt-5 max-w-md font-mono text-[13px] leading-6 text-muted">{profile.tagline}</p>
+          <Link to="/#contact" className="cta-link mt-10 inline-block">
             Let’s chat!
           </Link>
 

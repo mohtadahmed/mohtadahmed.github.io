@@ -43,7 +43,9 @@ export const profile = {
 /** Hero (top of the home page) */
 export const hero = {
   label: 'Engineer · Developer · Founder',
-  // Each string is one line of the big headline
+  // Lines typed out one by one under the name, then repeated
+  typed: ['Founder, Software Engineer', 'I build IoT, SaaS and web applications', 'I build systems for automation'],
+  // Shown below the typed lines
   title: ['Software that', 'talks to hardware.'],
   // Set to a transparent PNG cut-out (e.g. '/images/hero-cutout.png') to show it
   // instead of the round photo.
@@ -53,7 +55,7 @@ export const hero = {
 export const stats = [
   { value: '1,280+', label: ['UprintBD', 'users'] },
   { value: '5', label: ['kiosk outlets', 'live'] },
-  { value: '2', label: ['products', 'launched'] },
+  { value: '3', label: ['products', 'launched'] },
 ];
 
 /** "What I do" cards — `link` jumps to a section */
