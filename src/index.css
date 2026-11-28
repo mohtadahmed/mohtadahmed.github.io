@@ -3,24 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  /* Dark-only theme: charcoal + one mint accent */
   :root {
-    --bg: 250 250 249;
-    --surface: 255 255 255;
-    --fg: 24 24 27;
-    --muted: 82 82 91;
-    --subtle: 141 141 150;
-    --line: 228 228 231;
-    --accent: 13 148 136;
-    color-scheme: light;
-  }
-  .dark {
-    --bg: 12 12 14;
-    --surface: 20 20 23;
-    --fg: 244 244 245;
-    --muted: 161 161 170;
-    --subtle: 113 113 122;
-    --line: 39 39 42;
-    --accent: 45 212 191;
+    --bg: 40 42 46;        /* #282a2e main */
+    --bg-deep: 33 35 38;   /* #212326 alternate sections */
+    --surface: 48 51 56;   /* #303338 cards */
+    --fg: 236 237 239;
+    --muted: 160 163 170;
+    --subtle: 110 114 121;
+    --line: 62 65 71;
+    --accent: 94 234 150;  /* mint #5eea96 */
     color-scheme: dark;
   }
   html {
@@ -44,7 +36,7 @@
     @apply mx-auto w-full max-w-3xl px-5 sm:px-6;
   }
   .container-wide {
-    @apply mx-auto w-full max-w-5xl px-5 sm:px-6;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .label {
     @apply font-mono text-[11px] uppercase tracking-[0.14em] text-subtle;
@@ -57,13 +49,22 @@
     @apply rounded-full px-3 py-1 text-sm text-muted transition-colors hover:text-fg;
   }
   .tab-active {
-    @apply bg-fg/[0.06] text-fg dark:bg-fg/10;
+    @apply bg-accent/10 text-accent;
   }
   .card {
     @apply rounded-xl border border-line bg-surface transition-all duration-300;
   }
   .card-hover {
-    @apply hover:-translate-y-0.5 hover:border-fg/20 hover:shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)];
+    @apply hover:-translate-y-1 hover:border-fg/15 hover:shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)];
+  }
+  .heading {
+    @apply font-mono font-light tracking-tight text-fg;
+  }
+  .chip-tag {
+    @apply rounded-[3px] bg-fg/10 px-1.5 py-0.5 font-mono text-[10px] text-muted;
+  }
+  .cta-link {
+    @apply font-mono text-sm font-medium uppercase tracking-wider text-accent underline decoration-accent/60 underline-offset-4 transition hover:decoration-accent;
   }
 }
 

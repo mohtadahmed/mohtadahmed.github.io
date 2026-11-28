@@ -31,7 +31,7 @@ export default function BlogPost() {
   };
 
   return (
-    <article className="container-narrow pb-20 pt-12 sm:pt-16">
+    <article className="container-narrow pb-20 pt-28 sm:pt-32">
       <Link to="/blog" className="group inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" /> Writing
       </Link>

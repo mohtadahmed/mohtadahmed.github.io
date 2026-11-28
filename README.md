@@ -1,7 +1,7 @@
 # mohtadahmed.me
 
 Personal portfolio of **Mohtad Ahmed**: software engineer, EEE researcher and educator.
-Minimal, content-first design with light/dark themes. Built with React + TypeScript + Vite + Tailwind CSS and deployed to GitHub Pages at [mohtadahmed.me](https://mohtadahmed.me).
+Dark, mono-accented design with a tech feel. Built with React + TypeScript + Vite + Tailwind CSS and deployed to GitHub Pages at [mohtadahmed.me](https://mohtadahmed.me).
 
 ## Pages
 
@@ -26,10 +26,14 @@ Press **Ctrl/⌘ + K** anywhere for quick search.
 | Add a photo to the gallery                              | put the image in `public/images/gallery/`, then add it to `src/data/gallery.ts` |
 | Write a blog post                                       | add a `.md` file to `src/content/blog/` (see below)     |
 | Replace the profile photo                               | overwrite `public/images/profile.jpg` (4:5 portrait)    |
+| Use a cut-out hero photo                                | put a transparent PNG in `public/images/` and set `hero.cutout` |
+| Add a project / product screenshot                      | put it in `public/images/projects/`, then set that item's `image` |
+| Add an award photo or certificate                       | put it in `public/images/awards/`, then set that award's `image` |
+| Add an organisation logo                                | put it in `public/images/logos/`, then set `logo` in `organizations` or `leadership` |
 | Add your CV for download                                | put the PDF in `public/resume/` and set `profile.resumeUrl` |
 
 * Links left as `''` are hidden automatically. Fill them in and they will appear.
-* Placeholder images are in `public/images/placeholders/`. Replace the paths with your own images.
+* Placeholder mockups are in `public/images/mockups/` and `public/images/placeholders/`. Replace the paths with your own images (landscape, ~1600px wide works well).
 
 ### Writing a blog post
 
