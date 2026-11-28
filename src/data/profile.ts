@@ -25,10 +25,9 @@ export const profile = {
   tagline:
     'Building practical software products and connected systems at the intersection of software engineering, IoT, and applied AI.',
   about: [
-    'I am an Electrical and Electronic Engineering graduate, software engineer, and technology founder from Bangladesh. I build practical software products and connected systems, with experience spanning cloud applications, IoT integration, applied AI, and product development.',
-    'I am the Founder and CEO of UprintBD, a cloud-based self-service printing platform that connects users with Raspberry Pi-based printing kiosks. I developed the original platform software, the first-generation kiosk, device communication and the basic deployment infrastructure. Today UprintBD runs five outlets and serves students as well as institutional and corporate clients.',
-    'Alongside that, I work as a Full Stack Software Developer at CSI Smart Tech on software and IoT-enabled systems, including garments production monitoring, and teach Electrical & Electronic Circuits part-time in the Department of CSE at the Institute of Global Management & Information System.',
-    'I am particularly interested in secure and intelligent cyber-physical systems, Industrial IoT, and Edge AI.',
+    'I’m a software engineer, technology founder, and EEE graduate from Bangladesh specializing in practical software products and connected systems.',
+    'As Founder & CEO of UprintBD, I architected a cloud-based self-service printing platform powered by Raspberry Pi kiosks, now operating across five outlets for students and corporate clients. Alongside running UprintBD, I build software and IoT-enabled garments monitoring systems as a Full Stack Developer at CSI Smart Tech, and teach engineering courses part-time in the CSE department at the Institute of Global Management & Information System.',
+    'My core interests lie in secure cyber-physical systems, Industrial IoT, and Edge AI.',
   ],
   location: 'Chittagong, Bangladesh',
   email: 'ahmedmohtad@gmail.com',
