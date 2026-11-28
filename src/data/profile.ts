@@ -170,6 +170,7 @@ export type Product = {
   since: string;
   summary: string;
   url?: string;
+  guide?: string; // 'How to use' link
   metrics?: { value: string; label: string }[];
   metricsNote?: string;
   deployments?: { group: string; items: string[] }[];
@@ -216,7 +217,8 @@ export const products: Product[] = [
     role: 'Developer',
     status: 'Pilot',
     since: 'Launched Nov 2026',
-    url: '',
+    url: 'https://inventory.recreateengineers.com/',
+    guide: 'https://inventory.recreateengineers.com/guide/',
     summary:
       'An inventory management product for businesses, covering stock, sales and day-to-day operations. Currently being pilot-tested by three businesses.',
     features: [
@@ -225,7 +227,7 @@ export const products: Product[] = [
       'Company and account management',
       'Role-based access and user management',
     ],
-    image: '/images/mockups/inventory-pro.svg',
+    image: '/images/projects/inventory-pro.webp',
   },
 ];
 

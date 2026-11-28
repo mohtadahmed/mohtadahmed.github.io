@@ -12,9 +12,23 @@ export default function Products() {
           <Reveal key={p.name}>
             <article className="grid overflow-hidden rounded-md bg-surface/60 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)] lg:grid-cols-[1.1fr_1fr]">
               <div className={clsx('relative overflow-hidden bg-deep', i % 2 === 1 && 'lg:order-2')}>
-                {p.image && (
-                  <img src={p.image} alt={`${p.name} preview`} loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]" />
-                )}
+                {p.image &&
+                  (p.image.endsWith('.svg') ? (
+                    <img src={p.image} alt={`${p.name} preview`} loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]" />
+                  ) : (
+                    // Real screenshot: show it whole, framed like a browser window
+                    <div className="flex h-full items-center p-5 sm:p-8">
+                      <a href={p.url || p.image} target="_blank" rel="noopener noreferrer" className="group block w-full overflow-hidden rounded-md border border-line bg-surface shadow-[0_30px_60px_-25px_rgb(0_0_0/0.8)]">
+                        <span className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+                          <span className="h-2 w-2 rounded-full bg-red-400/70" />
+                          <span className="h-2 w-2 rounded-full bg-amber-300/70" />
+                          <span className="h-2 w-2 rounded-full bg-accent/70" />
+                          {p.url && <span className="ml-2 truncate font-mono text-[10px] text-subtle">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
+                        </span>
+                        <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" className="block w-full transition duration-700 group-hover:scale-[1.02]" />
+                      </a>
+                    </div>
+                  ))}
               </div>
               <div className="p-7 sm:p-9">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -81,10 +95,19 @@ export default function Products() {
                       ))}
                     </div>
                   )}
-                  {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="cta-link inline-flex items-center gap-1 normal-case">
-                      Visit {p.url.replace(/^https?:\/\//, '')} <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                  {(p.url || p.guide) && (
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                      {p.url && (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer" className="cta-link inline-flex items-center gap-1 normal-case">
+                          Visit website <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {p.guide && (
+                        <a href={p.guide} target="_blank" rel="noopener noreferrer" className="cta-link inline-flex items-center gap-1 normal-case">
+                          How to use <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
