@@ -85,7 +85,13 @@ export function Education() {
           <Row key={e.degree} delay={i * 40} meta={e.years}>
             <h3 className="font-mono text-lg font-light text-fg">{e.degree}</h3>
             <p className="mt-1 text-sm text-muted">
-              {e.institution} <span className="text-subtle">·</span> <span className="font-mono text-xs text-accent/80">{e.result}</span>
+              {e.institution}
+              {e.result && (
+                <>
+                  {' '}
+                  <span className="text-subtle">·</span> <span className="font-mono text-xs text-accent/80">{e.result}</span>
+                </>
+              )}
             </p>
             {e.note && <p className="mt-1 text-sm text-subtle">{e.note}</p>}
           </Row>

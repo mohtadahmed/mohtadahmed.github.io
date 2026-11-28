@@ -30,6 +30,10 @@ Press **Ctrl/⌘ + K** anywhere for quick search.
 | Add a project / product screenshot                      | put it in `public/images/projects/`, then set that item's `image` |
 | Add an award photo or certificate                       | put it in `public/images/awards/`, then set that award's `image` |
 | Add an organisation logo                                | put it in `public/images/logos/`, then set `logo` in `organizations` or `leadership` |
+| Add an event / presentation                             | add it to `events` in `src/data/profile.ts`; photos go in `public/images/events/` |
+| Add slides or a report people can read on the site      | put the PDF in `public/docs/` (or use a Google Slides / Drive share link) and set `slides` / `report` |
+| Add a YouTube video to an event or project              | set `video` to the YouTube link |
+| Add a training certificate                              | put it in `public/images/training/`, then set that training's `image` |
 | Add your CV for download                                | put the PDF in `public/resume/` and set `profile.resumeUrl` |
 
 * Links left as `''` are hidden automatically. Fill them in and they will appear.

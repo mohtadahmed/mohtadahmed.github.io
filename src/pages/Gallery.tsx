@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Aperture, Calendar, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -24,7 +25,7 @@ function Lightbox({ items, index, onClose, onNav }: { items: GalleryItem[]; inde
     };
   }, [onClose, onNav]);
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -86,7 +87,8 @@ function Lightbox({ items, index, onClose, onNav }: { items: GalleryItem[]; inde
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
