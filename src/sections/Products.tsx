@@ -23,7 +23,7 @@ export default function Products() {
                           <span className="h-2 w-2 rounded-full bg-red-400/70" />
                           <span className="h-2 w-2 rounded-full bg-amber-300/70" />
                           <span className="h-2 w-2 rounded-full bg-accent/70" />
-                          {p.url && <span className="ml-2 truncate font-mono text-[10px] text-subtle">{p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>}
+                          <span className="ml-2 truncate font-mono text-[10px] text-subtle">{p.name}</span>
                         </span>
                         <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" className="block w-full transition duration-700 group-hover:scale-[1.02]" />
                       </a>
@@ -99,7 +99,7 @@ export default function Products() {
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                       {p.url && (
                         <a href={p.url} target="_blank" rel="noopener noreferrer" className="cta-link inline-flex items-center gap-1 normal-case">
-                          Visit website <ArrowUpRight className="h-3.5 w-3.5" />
+                          Visit {p.name} <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
                       {p.guide && (
